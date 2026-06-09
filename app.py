@@ -19,12 +19,12 @@ def handle_query(question: str):
 
 
 with gr.Blocks(title="UNCG Unofficial Guide") as demo:
-    gr.Markdown("## UNCG Unofficial Guide\nAsk anything about courses, professors, and campus life — answers drawn from real student sources.")
+    gr.Markdown("## UNCG Unofficial Guide\nAsk anything about dining, housing, parking, or advising — answers drawn from real student sources.")
 
     with gr.Row():
         inp = gr.Textbox(
             label="Your question",
-            placeholder='e.g. "Does Professor Smith curve exams?" or "Is CSC 339 project-heavy?"',
+            placeholder='e.g. "Is Chick-fil-A always crowded?" or "What parking permit do I need if I live off campus?"',
             lines=2,
         )
 
@@ -39,9 +39,11 @@ with gr.Blocks(title="UNCG Unofficial Guide") as demo:
 
     gr.Examples(
         examples=[
-            ["What do students say about Professor Smith's grading style?"],
-            ["Is there a professor who gives detailed feedback on assignments?"],
-            ["Does anyone curve exams in the CS department?"],
+            ["Is there free bus transportation for UNCG students?"],
+            ["What are students saying about the food at Fountain View?"],
+            ["What happens if I register for the wrong parking permit type?"],
+            ["How do I find who my academic advisor is?"],
+            ["What do students say about problems with on-campus dorms?"],
         ],
         inputs=inp,
     )
