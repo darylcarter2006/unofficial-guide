@@ -43,28 +43,19 @@ Chunks that are too small (around 100 characters) don't carry enough context for
 
 **Sample chunks:**
 
-**[1] Source: advising_academic.txt**
-> UNCG Academic Advising — Student Guide
-> WHY ADVISING MATTERS
-> Advising at UNCG is more than picking classes — it's about building a relationship with someone who knows your program requirements, can flag issues before they delay graduation, and can connect you to resources when you're struggling.
+**[1] Source: parking_permits.txt**
+> You must be registered for fall 2026 classes to register for parking (unless your name comes up on a waitlist). PERMIT TYPES — COMMUTER: C Commuter: Available 24/7 in C spaces campus-wide. Most common for off-campus students. E Park & Ride/Evening: Valid after 3pm in C lots, plus the Park & Ride at 1720 W Gate City Blvd during operation. KE, ME, WE Evening Deck: Valid 2:30pm–7:30am in Walker, McIver, or Oakland decks. Also valid at Park & Ride.
 
-**[2] Source: advising_exploratory_firstyear.txt**
-> UNCG Advising for Undecided and First-Year Students
-> IF YOU DON'T KNOW YOUR MAJOR YET — START HERE
-> UNCG has a dedicated advising path for exploratory (undecided) students. You don't need to declare a major on day one.
+**[2] Source: housing_off_campus.txt**
+> Walking distance to campus. Features a pool (one of the only student complexes with one), study lounge, fully furnished apartments, private bathrooms, and spacious bedrooms. Pre-leasing for Fall 2026. Offers rent discounts for high academic performance and designated exam quiet hours during finals. Students from NC A&T, GTCC, Greensboro, Bennett, Guilford, and UNCG all live here.
 
-**[3] Source: advising_student_resources.txt**
-> ACADEMIC SUPPORT
-> University Registrar's Office (URO) — 180 Mossman Building | 336.334.5946
-> Handles: registration, course scheduling, degree planning, student records, transfer credit evaluation, graduation processing. If a course isn't counting toward your degree and you think it should — start here.
+**[3] Source: dining_meal_plans.txt**
+> Spartan Eats — $2,662 per semester. For students in Tower Village, Lofts on Lee, or Spring Garden Apartments. 96 BLUE Spartan Meals (6/week) and 64 GOLD Spartan Meals (4/week). $550 Flex (expandable to $850). No unlimited Fountain View access.
 
-**[4] Source: campus_survival_general.txt**
-> UNCG Campus Survival — What Students Wish They Knew
-> INTRODUCE YOURSELF (SERIOUSLY)
-> Say hello to professors, classmates, hallmates, and people you pass walking to class.
+**[4] Source: advising_academic.txt**
+> WHY ADVISING MATTERS: Advising at UNCG is more than picking classes — it's about building a relationship with someone who knows your program requirements, can flag issues before they delay graduation, and can connect you to resources when you're struggling. Students who use advising regularly graduate faster and with fewer scheduling surprises.
 
 **[5] Source: dining_fountain_view.txt**
-> Fountain View Dining Hall — UNCG
 > Fountain View (also called "the caf" by students) is the main all-you-can-eat dining hall on campus, located inside Moran Commons. It operates on a trayless dining model, which reduces food waste and conserves water and electricity.
 
 ---
@@ -157,13 +148,13 @@ The interface is a Gradio web app (`python app.py`, opens at `http://localhost:7
 
 ## Evaluation Report
 
-| # | Question | Expected Answer | System Response | Accuracy |
-|---|----------|----------------|----------------|----------|
-| 1 | What happens if I register for the wrong parking permit type? | Permit is canceled; can only register for whatever's left, non-reversible | "If you register for the wrong parking permit type, the permit gets canceled. After cancellation, you can only register for whatever permit types are still available at that time — which may not include your preferred type. This is not reversible." | Accurate |
-| 2 | Is there free bus transportation for UNCG students, and how do I use it? | Yes — GTA buses free with SpartanCard/UMO code; $1.50 without ID | "UNCG students ride Greensboro Transit Authority (GTA) buses completely fare-free using their UMO code — just show your SpartanCard ID when boarding." | Accurate |
-| 3 | What meal plan do on-campus residential students get assigned by default, and how much does it cost? | All Access Blue is the default at $2,462/semester | "On-campus students in traditional residence halls are required to have an All Access plan, but the default plan is not explicitly stated." | Inaccurate |
-| 4 | What do students say are the main problems with living in on-campus dorms at UNCG? | Mold, bugs, thin walls in older buildings (from Niche reviews) | "According to Document 2, common negatives about on-campus housing include 'housing maintenance issues in older buildings (mold, bugs, thin walls)'." | Accurate |
-| 5 | How do I find out who my academic advisor is at UNCG? | Log into UNCGenie → Student Main Menu → advisor name is at the top of Degree Works | "You can find your advisor's name through UNCGenie. UNCGenie provides access to 'grades, account info, registration, degree works, advisor name'." | Partially accurate |
+| # | Question | Expected Answer | Retrieved From | System Response | Accuracy |
+|---|----------|----------------|---------------|----------------|----------|
+| 1 | What happens if I register for the wrong parking permit type? | Permit is canceled; can only register for whatever's left, non-reversible | parking_permits.txt, parking_tickets_appeals.txt | "If you register for the wrong parking permit type, the permit gets canceled. After cancellation, you can only register for whatever permit types are still available at that time — which may not include your preferred type. This is not reversible." | Accurate |
+| 2 | Is there free bus transportation for UNCG students, and how do I use it? | Yes — GTA buses free with SpartanCard/UMO code; $1.50 without ID | parking_transportation.txt, campus_survival_general.txt | "UNCG students ride Greensboro Transit Authority (GTA) buses completely fare-free using their UMO code — just show your SpartanCard ID when boarding." | Accurate |
+| 3 | What meal plan do on-campus residential students get assigned by default, and how much does it cost? | All Access Blue is the default at $2,462/semester | dining_meal_plans.txt, housing_choosing_tips.txt | "On-campus students in traditional residence halls are required to have an All Access plan, but the default plan is not explicitly stated." | Inaccurate |
+| 4 | What do students say are the main problems with living in on-campus dorms at UNCG? | Mold, bugs, thin walls in older buildings (from Niche reviews) | housing_on_campus.txt, housing_choosing_tips.txt, campus_survival_general.txt | "According to the documents, common negatives about on-campus housing include 'housing maintenance issues in older buildings (mold, bugs, thin walls)'." | Accurate |
+| 5 | How do I find out who my academic advisor is at UNCG? | Log into UNCGenie → Student Main Menu → advisor name is at the top of Degree Works | advising_academic.txt, advising_student_resources.txt | "You can find your advisor's name through UNCGenie. UNCGenie provides access to 'grades, account info, registration, degree works, advisor name'." | Partially accurate |
 
 **Failure case analysis:**
 
