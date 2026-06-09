@@ -26,7 +26,7 @@ def build_index() -> None:
 
     print("Embedding chunks...")
     texts = [c["text"] for c in chunks]
-    embeddings = model.encode(texts, show_progress_bar=True, convert_to_list=True)
+    embeddings = model.encode(texts, show_progress_bar=True).tolist()
 
     print("\nStoring in ChromaDB...")
     client = chromadb.PersistentClient(path=CHROMA_PATH)

@@ -41,7 +41,7 @@ def retrieve(query: str, k: int = TOP_K) -> list[dict]:
     model = _get_model()
     collection = _get_collection()
 
-    query_embedding = model.encode(query, convert_to_list=True)
+    query_embedding = model.encode(query).tolist()
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=k,
